@@ -1,0 +1,18 @@
+ASCENSÃO — O HERDEIRO DAS SOMBRAS (site + app com ícone)
+
+TUDO está solto neste ZIP, sem pastas, de propósito (assim o envio pelo celular não quebra).
+
+COMO USAR
+1) Descompacte o ZIP (não envie o ZIP, envie os arquivos de dentro).
+2) Publique os arquivos na raiz do site (GitHub Pages, Cloudflare Pages, Vercel...).
+   GitHub pelo celular: repositório > + > Upload files > selecione TODOS os arquivos > Commit changes.
+   Depois: Settings > Pages > Deploy from a branch > main / (root).
+3) Abra o link no CHROME (não em navegador embutido de outro app).
+4) Instale: botão "Instalar app" da página, ou menu ⋮ do Chrome > "Instalar app" / "Adicionar à tela inicial".
+   iPhone: Safari > Compartilhar > Adicionar à Tela de Início.
+5) Se algo falhar, abra teste.html no mesmo site: ele mostra o que está certo (✔) e o que falta (✘).
+
+ARQUIVOS
+index.html (página inicial), jogo.html (o jogo), manifest.webmanifest + sw.js (app e offline),
+icon-*.png, apple-touch-icon.png, favicon* (ícones), banner.png, capa.png, 0*.png (imagens), teste.html (diagnóstico).
+Para jogar sem publicar: dê dois cliques em jogo.html depois de descompactar.

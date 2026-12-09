@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teste de instalação</title>
+<link rel="manifest" href="manifest.webmanifest"><style>body{background:#06030f;color:#ece6ff;font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px max(16px,env(safe-area-inset-left))}h1{font-size:20px;color:#ffd36b}li{margin:6px 0;list-style:none}.ok{color:#7fff9a}.no{color:#ff8a9a}.w{color:#ffd36b}button{font:700 16px system-ui;padding:12px 18px;border-radius:8px;border:0;background:#ffa63a;color:#2a1000;margin:8px 8px 8px 0}pre{white-space:pre-wrap;color:#9a8fc0;font-size:12px}</style></head><body>
+<h1>Teste de instalação — Ascensão</h1><ul id="l"></ul><button id="b" hidden>⬇ Instalar agora</button><a href="jogo.html" style="color:#9fd0ff">Abrir o jogo</a><pre id="ua"></pre>
+<script>
+var L=document.getElementById('l'),dp=null;function add(c,t){var li=document.createElement('li');li.className=c;li.textContent=(c==='ok'?'✔ ':c==='no'?'✘ ':'• ')+t;L.appendChild(li);}
+var ua=navigator.userAgent;document.getElementById('ua').textContent=ua;
+add(location.protocol==='https:'||location.hostname==='localhost'?'ok':'no','Endereço seguro (https): '+location.protocol);
+var inapp=/; wv\)|FBAN|FBAV|Instagram|Line\/|MiuiBrowser|GSA\/|WhatsApp|Telegram/i.test(ua);
+add(inapp?'no':'ok',inapp?'Parece um navegador embutido (de outro app). Abra o link no Chrome.':'Navegador normal (não parece embutido)');
+add(/Chrome\//.test(ua)&&!/EdgA|OPR|SamsungBrowser/.test(ua)?'ok':'w','Navegador: '+(/Firefox/.test(ua)?'Firefox':/SamsungBrowser/.test(ua)?'Samsung Internet':/EdgA/.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':'outro'));
+add(matchMedia('(display-mode: standalone)').matches?'ok':'w',matchMedia('(display-mode: standalone)').matches?'Já está rodando como app instalado':'Rodando dentro do navegador (normal antes de instalar)');
+fetch('manifest.webmanifest').then(r=>r.json()).then(function(j){add('ok','Manifesto carregou: '+j.name);return Promise.all((j.icons||[]).map(function(i){return fetch(i.src).then(function(r){add(r.ok?'ok':'no','Ícone '+i.src+' ('+r.status+')');});}));}).catch(function(e){add('no','Manifesto NÃO carregou: '+e);});
+fetch('jogo.html',{method:'HEAD'}).then(function(r){add(r.ok?'ok':'no','jogo.html encontrado ('+r.status+')');});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(){add('ok','Service worker ativo (modo offline pronto)');}).catch(function(e){add('no','Service worker falhou: '+e.message);});}else add('no','Este navegador não tem service worker');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;add('ok','O navegador liberou a instalação! Toque em "Instalar agora".');var b=document.getElementById('b');b.hidden=false;b.onclick=function(){dp.prompt();};});
+setTimeout(function(){if(!dp)add('w','O navegador ainda não ofereceu o botão. Use o menu ⋮ do Chrome > "Instalar app" ou "Adicionar à tela inicial".');},5000);
+</script></body></html>
